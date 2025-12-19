@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockMe - Movimentações</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">STOCK<span>ME</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie nav-icon"></i> Visão Geral</a></li>
+                <li><a href="vendas.html"><i class="fas fa-shopping-cart nav-icon"></i> Nova Venda</a></li>
+                <li><a href="produtos.html"><i class="fas fa-box-open nav-icon"></i> Produtos</a></li>
+                <li class="active"><a href="#"><i class="fas fa-exchange-alt nav-icon"></i> Movimentações</a></li>
+                <li><a href="configuracoes.html"><i class="fas fa-cog nav-icon"></i> Configurações</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <div class="user-info">
+                    <span id="companyName">Carregando...</span>
+                    <small>Administrador</small>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Histórico de Movimentações</h2>
+                <div class="user-actions">
+                    <button id="openModalBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nova Movimentação
+                    </button>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="table-container full-height">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Qtd.</th>
+                                <th>Observação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaMovimentacoes">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="moveModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Registrar Entrada/Saída</h3>
+                <span id="closeModal" class="close-btn">&times;</span>
+            </div>
+            <form id="moveForm">
+                <div class="form-group">
+                    <label>Selecione o Produto</label>
+                    <select id="moveProduct" required>
+                        <option value="">Carregando produtos...</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="moveType">
+                            <option value="entrada">Entrada (+)</option>
+                            <option value="saida">Saída (-)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade</label>
+                        <input type="number" id="moveQty" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Observação (Opcional)</label>
+                    <input type="text" id="moveObs" placeholder="Ex: Venda Balcão, NF 1020...">
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Registrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="movimentacoes.js"></script>
+</body>
+</html>

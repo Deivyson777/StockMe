@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOCKMe - Nova Venda</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">STOCK<span>ME</span></div>
+            </div>
+            <ul class="nav-links">
+        <li>
+            <a href="dashboard.html">
+                <i class="fas fa-chart-pie nav-icon"></i>
+                Visão Geral
+            </a>
+        </li>
+        <li class="active">
+            <a href="vendas.html">
+                <i class="fas fa-shopping-cart nav-icon"></i>
+                Nova Venda
+            </a>
+        </li>
+        <li>
+            <a href="produtos.html">
+                <i class="fas fa-box-open nav-icon"></i>
+                Produtos
+            </a>
+        </li>
+        <li>
+            <a href="movimentacoes.html">
+                <i class="fas fa-exchange-alt nav-icon"></i>
+                Movimentações
+            </a>
+        </li>
+        <li>
+            <a href="configuracoes.html">
+                <i class="fas fa-cog nav-icon"></i>
+                Configurações
+            </a>
+        </li>
+    </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <div class="user-info">
+                    <span id="companyName">Carregando...</span>
+                    <small>Administrador</small>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>PDV - Registrar Venda</h2>
+            </header>
+
+            <div class="pdv-container">
+                <div class="pdv-left">
+                    <div class="card-panel">
+                        <h3>Adicionar Item</h3>
+                        <form id="addItemForm">
+                            <div class="form-group">
+                                <label>Produto</label>
+                                <select id="selectProduto" required>
+                                    <option value="">Carregando produtos...</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Qtd.</label>
+                                    <input type="number" id="inputQtd" value="1" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preço Unit.</label>
+                                    <input type="text" id="displayPreco" placeholder="R$ 0,00" disabled>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary full-width">
+                                <i class="fas fa-plus"></i> Adicionar à Notinha
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="pdv-right">
+                    <div class="receipt-paper">
+                        <div class="receipt-header">
+                            <h4>RESUMO DA VENDA</h4>
+                            <p id="dataHoje">--/--/----</p>
+                        </div>
+                        
+                        <div class="receipt-body">
+                            <table class="receipt-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Qtd</th>
+                                        <th>Total</th>
+                                        <th></th> </tr>
+                                </thead>
+                                <tbody id="cartItems">
+                                    </tbody>
+                            </table>
+                        </div>
+
+                        <div class="receipt-footer">
+                            <div class="total-line">
+                                <span>TOTAL A PAGAR:</span>
+                                <span id="totalVenda">R$ 0,00</span>
+                            </div>
+                            <button id="btnFinalizar" class="btn-success full-width">
+                                <i class="fas fa-check"></i> FINALIZAR VENDA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="vendas.js"></script>
+</body>
+</html>

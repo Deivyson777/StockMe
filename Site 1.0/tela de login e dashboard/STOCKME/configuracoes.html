@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockMe - Configurações</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">STOCK<span>ME</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie nav-icon"></i> Visão Geral</a></li>
+                <li><a href="vendas.html"><i class="fas fa-shopping-cart nav-icon"></i> Nova Venda</a></li>
+                <li><a href="produtos.html"><i class="fas fa-box-open nav-icon"></i> Produtos</a></li>
+                <li><a href="movimentacoes.html"><i class="fas fa-exchange-alt nav-icon"></i> Movimentações</a></li>
+                <li class="active"><a href="#"><i class="fas fa-cog nav-icon"></i> Configurações</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <div class="user-info">
+                    <span id="companyNameSide">Carregando...</span>
+                    <small>Administrador</small>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Configurações do Sistema</h2>
+            </header>
+
+            <div class="card-panel">
+    <h3><i class="fas fa-building"></i> Identidade Visual</h3>
+    
+    <form id="formPerfil" style="margin-top: 20px;">
+        
+        <div class="profile-upload-container">
+            <div class="image-preview">
+                <img id="imgPreview" src="https://via.placeholder.com/150" alt="Logo Empresa">
+            </div>
+            <label for="inputLogo" class="btn-secondary">
+                <i class="fas fa-camera"></i> Alterar Logo
+            </label>
+            <input type="file" id="inputLogo" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="form-group">
+            <label>Nome da Empresa</label>
+            <input type="text" id="inputCompany" placeholder="Ex: Minha Loja" required>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Salvar Tudo</button>
+    </form>
+</div>
+
+                <div class="card-panel">
+                    <h3><i class="fas fa-bell"></i> Alertas e Preferências</h3>
+                    <p class="text-muted">Defina quando o sistema deve te avisar.</p>
+
+                    <form id="formPreferencias" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Definir Estoque Baixo (Qtd.)</label>
+                            <input type="number" id="inputLowStock" min="1" value="10">
+                            <small style="color: #aaa;">Produtos com quantidade abaixo deste valor ficarão vermelhos no Dashboard.</small>
+                        </div>
+                        <button type="submit" class="btn-primary">Atualizar Regra</button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="configuracoes.js"></script>
+</body>
+</html>

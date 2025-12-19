@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/imagens/logo 1.jpeg">
+    <title>STOCKME - Acesso</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="auth-card">
+            <div class="logo">STOCK<span>ME</span></div>
+            
+            <h2 id="formTitle">Login</h2>
+
+            <form id="authForm">
+                <div class="input-group" id="companyGroup" style="display: none;">
+                    <label for="companyName">Nome da Empresa</label>
+                    <input type="text" id="companyName" placeholder="Ex: Mercado Silva">
+                </div>
+
+                <div class="input-group">
+                    <label for="cnpj">CNPJ</label>
+                    <input type="tel" id="cnpj" placeholder="00.000.000/0001-00" required maxlength="18">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="********" required>
+                </div>
+
+                <button type="submit" id="submitBtn">Entrar</button>
+                <p id="errorMessage"></p>
+            </form>
+
+            <div class="toggle-text">
+                <span id="toggleText">Não tem conta? </span>
+                <a id="toggleLink">Criar conta</a>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>

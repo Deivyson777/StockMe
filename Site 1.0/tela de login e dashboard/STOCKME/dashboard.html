@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/imagens/LOGO BRENO.jpeg">
+    <title>STOCKMe - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">STOCK<span>ME</span></div>
+            </div>
+            
+    <ul class="nav-links">
+        <li class="active">
+            <a href="#">
+                <i class="fas fa-chart-pie nav-icon"></i>
+                Visão Geral
+            </a>
+        </li>
+        <li>
+            <a href="vendas.html">
+                <i class="fas fa-shopping-cart nav-icon"></i>
+                Nova Venda
+            </a>
+        </li>
+        <li>
+            <a href="produtos.html">
+                <i class="fas fa-box-open nav-icon"></i>
+                Produtos
+            </a>
+        </li>
+        <li>
+            <a href="movimentacoes.html">
+                <i class="fas fa-exchange-alt nav-icon"></i>
+                Movimentações
+            </a>
+        </li>
+        <li>
+            <a href="configuracoes.html">
+                <i class="fas fa-cog nav-icon"></i>
+                Configurações
+            </a>
+        </li>
+    </ul>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span id="companyName">Carregando...</span>
+                    <small>Administrador</small>
+                </div>
+            </div>
+            
+            <button id="logoutBtn" class="logout-btn"> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Dashboard</h2>
+                <div class="date-display" id="currentDate">18 de Dezembro, 2025</div>
+            </header>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Total de Produtos</h3>
+                    <div class="value" id="kpiTotalProdutos">0</div> 
+                    <div class="trend up">Itens cadastrados</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Valor em Estoque</h3>
+                    <div class="value" id="kpiValorEstoque">R$ 0,00</div>
+                    <div class="trend stable">Preço x Quantidade</div>
+                </div>
+                <div class="kpi-card alert">
+                    <h3>Estoque Baixo</h3>
+                    <div class="value" id="kpiEstoqueBaixo">0</div>
+                    <div class="trend down">Qtd menor que 5</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Saídas Hoje</h3>
+                    <div class="value">0</div>
+                    <div class="trend">Em breve...</div>
+                </div>
+            </div>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h3>Últimas Movimentações</h3>
+                    <button id="addProductBtn" class="btn-primary">+ Novo Produto</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Qtd. Atual</th>
+                                <th>Status</th>
+                                <th>Preço</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaProdutos">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Produto</h3>
+                <span id="closeModal" class="close-btn">&times;</span>
+            </div>
+            
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="prodName" placeholder="Ex: Notebook Dell" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select id="prodCategory">
+                            <option value="Eletrônicos">Eletrônicos</option>
+                            <option value="Alimentos">Alimentos</option>
+                            <option value="Roupas">Roupas</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantidade</label>
+                        <input type="number" id="prodQty" placeholder="0" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço de Custo (R$)</label>
+                        <input type="number" step="0.01" id="prodCost" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço de Venda (R$)</label>
+                        <input type="number" step="0.01" id="prodPrice" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Salvar Produto</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
